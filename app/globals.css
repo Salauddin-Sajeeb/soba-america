@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* --- Light & Dark Theme Variables --- */
+:root {
+  --color-bg: #ffffff;
+  --color-text: #0a0a0a;
+}
+
+.dark {
+  --color-bg: #0a0a0a;
+  --color-text: #ffffff;
+}
+
+/* --- Base Styling --- */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  font-family: "Inter", sans-serif;
+}
+
+* {
+  @apply antialiased;
+}

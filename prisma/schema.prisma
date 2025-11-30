@@ -1,0 +1,24 @@
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = "postgresql://neondb_owner:npg_0JnQrMAFN5sI@ep-cold-glade-a4kt9teu.us-east-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require"
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String?
+  email        String   @unique
+  passwordHash String
+   tier         String  @default("standard")
+  role         UserRole @default(MEMBER)
+  createdAt    DateTime @default(now())
+}
+
+enum UserRole {
+  ADMIN
+  MEMBER
+}
